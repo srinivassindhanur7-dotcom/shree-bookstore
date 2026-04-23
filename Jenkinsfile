@@ -3,12 +3,6 @@ pipeline {
 
     stages {
 
-        stage('Clone Code') {
-            steps {
-               git branch: 'main', url: 'https://github.com/srinivassindhanur7-dotcom/shree-bookstore.git'
-            }
-        }
-
         stage('Build') {
             steps {
                 sh 'mvn clean package'
@@ -17,7 +11,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t shreenivasa/shree-bookstore .'
+                sh 'docker build -t YOUR-DOCKERHUB-USERNAME/shree-bookstore .'
             }
         }
 
@@ -35,7 +29,7 @@ pipeline {
 
         stage('Push Image') {
             steps {
-                sh 'docker push YOUR-DOCKERHUB-USERNAME/shree-bookstore'
+                sh 'docker push shreenivasa/shree-bookstore'
             }
         }
 
