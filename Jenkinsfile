@@ -5,7 +5,7 @@ pipeline {
 
         stage('Clone Code') {
             steps {
-                git 'https://github.com/srinivassindhanur7-dotcom/shree-bookstore.git'
+               git branch: 'main', url: 'https://github.com/srinivassindhanur7-dotcom/shree-bookstore.git'
             }
         }
 
